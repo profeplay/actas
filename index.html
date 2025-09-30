@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acta de Compromiso Académico/Disciplinario</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-color: #0c4a6e;
+            --accent-color: #d97706;
+            --bg-light: #f9fafb;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: #1f2937;
+        }
+        #previewButton:hover {
+            box-shadow: 0 4px 15px rgba(12, 74, 110, 0.4);
+            transform: translateY(-1px);
+        }
+        @media print {
+            .no-print { display: none !important; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="max-w-4xl mx-auto p-6 lg:p-10 my-8 bg-white shadow-xl rounded-xl border border-gray-200">
+        
+        <h1 class="text-3xl font-extrabold text-center mb-8 pt-4 pb-2 text-white bg-blue-900 rounded-lg shadow-lg">
+            Acta de Compromiso Académico/Disciplinario
+        </h1>
+
+        <form id="commitmentForm" class="space-y-8">
+            
+            <div class="p-4 bg-gray-100 rounded-lg border-l-4 border-yellow-600">
+                <h2 class="text-xl font-semibold mb-2 text-blue-900">Encabezado Institucional</h2>
+                <p class="text-sm"><span class="font-medium">Nombre:</span> Institución Educativa Nacional Agustín Codazzi – Sede Santa Rita</p>
+                <p class="text-sm"><span class="font-medium">NIT:</span> 892300220-8</p>
+                <p class="text-sm"><span class="font-medium">DANE:</span> 120013000463</p>
+            </div>
+
+            <div class="space-y-4 border-t pt-6 border-blue-200">
+                <h2 class="text-2xl font-bold text-blue-900 flex items-center"><span class="mr-2">🧍‍♂️</span>Sección del Estudiante</h2>
+                <div>
+                    <label for="studentName" class="block text-sm font-medium text-gray-700">Nombre completo del estudiante principal</label>
+                    <input type="text" id="studentName" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border">
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label for="studentGrade" class="block text-sm font-medium text-gray-700">Grado</label>
+                        <select id="studentGrade" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border bg-white">
+                            <option value="">Seleccione</option>
+                            <option>Preescolar</option><option>Primero</option><option>Segundo</option><option>Tercero</option><option>Cuarto</option><option>Quinto</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="studentGroup" class="block text-sm font-medium text-gray-700">Grupo</label>
+                        <select id="studentGroup" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border bg-white">
+                            <option value="">Seleccione</option>
+                            <option>Uno</option><option>Dos</option><option>Tres</option><option>Cuatro</option><option>Todos</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="studentSession" class="block text-sm font-medium text-gray-700">Jornada</label>
+                        <select id="studentSession" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border bg-white">
+                           <option value="">Seleccione</option>
+                           <option>Mañana</option><option>Tarde</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4 border-t pt-6 border-blue-200">
+                 <h2 class="text-2xl font-bold text-blue-900 flex items-center"><span class="mr-2">👨‍🏫</span>Sección del Docente</h2>
+                <div>
+                    <label for="teacherName" class="block text-sm font-medium text-gray-700">Nombre completo</label>
+                    <input type="text" id="teacherName" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border">
+                </div>
+                <div>
+                    <label for="teacherRole" class="block text-sm font-medium text-gray-700">Cargo</label>
+                    <select id="teacherRole" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border bg-white">
+                        <option value="">Seleccione</option>
+                        <option>Director de grupo</option><option>Docente de área</option><option>Coordinador</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="space-y-4 border-t pt-6 border-blue-200">
+                <h2 class="text-2xl font-bold text-blue-900 flex items-center"><span class="mr-2">📌</span>Detalles del Incidente</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label for="incidentDate" class="block text-sm font-medium text-gray-700">Fecha</label>
+                        <input type="date" id="incidentDate" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border">
+                    </div>
+                    <div>
+                        <label for="incidentTime" class="block text-sm font-medium text-gray-700">Hora</label>
+                        <input type="time" id="incidentTime" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border">
+                    </div>
+                    <div>
+                        <label for="incidentPlace" class="block text-sm font-medium text-gray-700">Lugar</label>
+                        <input type="text" id="incidentPlace" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border">
+                    </div>
+                </div>
+                <div>
+                    <label for="incidentType" class="block text-sm font-medium text-gray-700">Tipo de incidente</label>
+                    <select id="incidentType" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border bg-white">
+                        <option value="">Seleccione</option>
+                        <option>Comportamiento</option><option>Académico</option><option>Convivencia</option><option>Otro</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="detailedDescription" class="block text-sm font-medium text-gray-700">Descripción detallada</label>
+                    <textarea id="detailedDescription" rows="4" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border"></textarea>
+                </div>
+            </div>
+            
+            <div class="space-y-4 border-t pt-6 border-blue-200">
+                <h2 class="text-2xl font-bold text-blue-900 flex items-center"><span class="mr-2">🛠️</span>Gestión y Observaciones</h2>
+                <div>
+                    <label for="immediateActions" class="block text-sm font-medium text-gray-700">Acciones inmediatas</label>
+                    <textarea id="immediateActions" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border"></textarea>
+                </div>
+                <div>
+                    <label for="agreements" class="block text-sm font-medium text-gray-700">Acuerdos</label>
+                    <textarea id="agreements" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border"></textarea>
+                </div>
+                <div>
+                    <label for="actionsForParents" class="block text-sm font-medium text-gray-700">Acciones para padres</label>
+                    <textarea id="actionsForParents" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border"></textarea>
+                </div>
+                <div>
+                    <label for="additionalObservations" class="block text-sm font-medium text-gray-700">Observaciones adicionales</label>
+                    <textarea id="additionalObservations" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border"></textarea>
+                </div>
+            </div>
+
+            <div class="space-y-4 border-t pt-6 border-blue-200">
+                <h2 class="text-2xl font-bold text-blue-900 flex items-center">
+                    <span class="mr-2">✍️</span> Firmas de Estudiantes y Acudientes
+                </h2>
+                <div id="signatures-container" class="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                    <div><h3 class="font-semibold text-gray-800 mb-2">Estudiantes</h3></div>
+                    <div><h3 class="font-semibold text-gray-800 mb-2">Acudientes</h3></div>
+                </div>
+            </div>
+            
+            <div class="space-y-4 border-t pt-6 border-blue-200">
+                <h2 class="text-2xl font-bold text-blue-900 flex items-center"><span class="mr-2">⏱️</span>Finalización del Acta</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="closureDate" class="block text-sm font-medium text-gray-700">Fecha de cierre</label>
+                        <input type="date" id="closureDate" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border">
+                    </div>
+                    <div>
+                        <label for="closureTime" class="block text-sm font-medium text-gray-700">Hora de cierre</label>
+                        <input type="time" id="closureTime" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border">
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex justify-center">
+                <button type="button" id="previewButton" onclick="previewActa()" class="px-8 py-3 bg-blue-900 text-white font-semibold rounded-lg shadow-md hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 transition duration-150 ease-in-out">
+                    🔍 Previsualizar e Imprimir Acta
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('signatures-container');
+            const studentCol = container.children[0];
+            const guardianCol = container.children[1];
+
+            for (let i = 1; i <= 6; i++) {
+                studentCol.innerHTML += `
+                    <div class="mb-5">
+                        <label for="signatureStudentName_${i}" class="block text-sm font-medium text-gray-600">Nombre Estudiante ${i}</label>
+                        <input type="text" id="signatureStudentName_${i}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border" placeholder="Nombre completo">
+                        <div class="mt-2 h-16 border-2 border-dashed border-gray-400 rounded-md"></div>
+                    </div>`;
+                
+                guardianCol.innerHTML += `
+                    <div class="mb-5">
+                        <label for="signatureGuardianName_${i}" class="block text-sm font-medium text-gray-600">Nombre Acudiente ${i}</label>
+                        <input type="text" id="signatureGuardianName_${i}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border" placeholder="Nombre completo">
+                        <div class="mt-2 h-16 border-2 border-dashed border-gray-400 rounded-md"></div>
+                    </div>`;
+            }
+        });
+
+        function previewActa() {
+            const data = {
+                studentName: document.getElementById('studentName').value.trim(),
+                studentGrade: document.getElementById('studentGrade').value,
+                studentGroup: document.getElementById('studentGroup').value,
+                studentSession: document.getElementById('studentSession').value,
+                teacherName: document.getElementById('teacherName').value.trim(),
+                teacherRole: document.getElementById('teacherRole').value,
+                incidentDate: document.getElementById('incidentDate').value,
+                incidentTime: document.getElementById('incidentTime').value,
+                incidentPlace: document.getElementById('incidentPlace').value.trim(),
+                incidentType: document.getElementById('incidentType').value,
+                detailedDescription: document.getElementById('detailedDescription').value,
+                immediateActions: document.getElementById('immediateActions').value,
+                agreements: document.getElementById('agreements').value,
+                actionsForParents: document.getElementById('actionsForParents').value,
+                additionalObservations: document.getElementById('additionalObservations').value,
+                closureDate: document.getElementById('closureDate').value,
+                closureTime: document.getElementById('closureTime').value,
+                signatures: []
+            };
+
+            for (let i = 1; i <= 6; i++) {
+                const studentName = document.getElementById(`signatureStudentName_${i}`).value.trim();
+                const guardianName = document.getElementById(`signatureGuardianName_${i}`).value.trim();
+                if (studentName || guardianName) {
+                    data.signatures.push({ student: studentName, guardian: guardianName });
+                }
+            }
+            
+            const incidentDateTime = data.incidentDate && data.incidentTime ? `${data.incidentDate} - ${data.incidentTime}` : data.incidentDate || data.incidentTime;
+            const closureDateTime = data.closureDate && data.closureTime ? `${data.closureDate} - ${data.closureTime}` : data.closureDate || data.closureTime;
+            
+            const previewContent = `
+                <!DOCTYPE html><html lang="es"><head>
+                    <meta charset="UTF-8"><title>Acta de Compromiso - Vista Previa</title>
+                    <style>
+                        :root { --primary-color: #0c4a6e; --accent-color: #d97706; }
+                        
+                        /* --- REGLAS DE IMPRESIÓN --- */
+                        @page {
+                            margin: 1.5cm !important;
+                            size: auto;
+                        }
+                        
+                        @media print {
+                            html, body {
+                                margin: 0 !important;
+                                padding: 0 !important;
+                                background: none;
+                            }
+                            .acta-document {
+                                box-shadow: none !important;
+                                margin: 0 !important;
+                                padding: 0 !important;
+                                width: 100% !important;
+                                border: none;
+                            }
+                            .no-print { display: none !important; }
+                        }
+                        
+                        /* --- ESTILOS GENERALES Y DE PREVISUALIZACIÓN --- */
+                        body { 
+                            font-family: Arial, sans-serif; 
+                            margin: 0; 
+                            background-color: #f0f0f0; 
+                            display: flex; 
+                            justify-content: center;
+                        }
+                        .acta-document { 
+                            width: 21cm;
+                            min-height: 29.7cm;
+                            padding: 1.5cm;
+                            background: white; 
+                            box-sizing: border-box;
+                            box-shadow: 0 4px 12px rgba(0,0,0,0.15); 
+                            margin: 20px 0; 
+                        }
+                        .acta-header { display: flex; align-items: center; border-bottom: 3px solid var(--primary-color); padding-bottom: 15px; margin-bottom: 25px; }
+                        .acta-header img { width: 90px; }
+                        .acta-header-text { flex-grow: 1; text-align: center; }
+                        .acta-header-text h1 { font-size: 1.1rem; margin: 0; color: var(--primary-color); }
+                        .acta-header-text p { font-size: 0.8rem; margin: 2px 0; }
+                        .acta-title { text-align: center; font-size: 1.5rem; font-weight: bold; color: var(--primary-color); margin-bottom: 20px; }
+                        .acta-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+                        .acta-table td { border: 1px solid #aaa; padding: 10px; vertical-align: top; }
+                        .acta-table th {
+                            position: relative;
+                            padding-top: 15px;
+                            border: 1px solid #aaa;
+                            background-color: var(--primary-color);
+                            color: white;
+                            font-weight: bold;
+                            text-align: center;
+                            -webkit-print-color-adjust: exact;
+                        }
+                        .acta-table th::before {
+                            content: "";
+                            position: absolute;
+                            top: 0;
+                            left: 0;
+                            width: 100%;
+                            height: 1.5px;
+                            background: linear-gradient(to right, #d97706, #fbbf24);
+                            box-shadow: 0 1px 2px rgba(219, 168, 0, 0.2);
+                        }
+                        .acta-label-col { font-weight: bold; background-color: #f3f4f6; width: 1%; white-space: nowrap; -webkit-print-color-adjust: exact; }
+                        .signature-block { 
+                            margin-top: 1.5cm !important; 
+                            display: flex; 
+                            justify-content: space-around; 
+                            align-items: flex-start; 
+                            page-break-inside: avoid; 
+                        }
+                        .signature-line-print { border-bottom: 1px dotted #4b5563; height: 30px; }
+                        .signatures-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 50px; page-break-inside: avoid; }
+                    </style>
+                </head><body>
+                    <div class="acta-document">
+                        <div class="no-print" style="text-align:right; margin-bottom: 20px;">
+                            <button onclick="window.print()" style="padding:10px 20px; background-color:#0c4a6e; color:white; border:none; border-radius:8px; cursor:pointer;">🖨️ Imprimir</button>
+                        </div>
+                        <div class="acta-header">
+                            <img src="https://ienacionalagustincodazzi.edu.co/wp-content/uploads/2021/08/escudo_2-183x193.png" alt="Escudo">
+                            <div class="acta-header-text">
+                                <h1>INSTITUCIÓN EDUCATIVA NACIONAL AGUSTÍN CODAZZI</h1>
+                                <p>Sede Santa Rita</p>
+                                <p>NIT: 892300220-8 | DANE: 120013000463</p>
+                                <p style="font-style: italic; color: var(--accent-color); margin-top: 5px; font-family: 'Times New Roman', serif; font-size: 0.95rem;">"Hacia la excelencia académica"</p>
+                            </div>
+                        </div>
+                        <div class="acta-title">Acta de Compromiso Académico/Disciplinario</div>
+                        
+                        <table class="acta-table">
+                            <tr><th colspan="2">ESTUDIANTE</th></tr>
+                            <tr><td class="acta-label-col">Nombre</td><td>${data.studentName}</td></tr>
+                            <tr><td class="acta-label-col">Grado/Grupo/Jornada</td><td>${[data.studentGrade, data.studentGroup, data.studentSession].filter(Boolean).join(' / ')}</td></tr>
+                            <tr><th colspan="2">DOCENTE</th></tr>
+                            <tr><td class="acta-label-col">Nombre</td><td>${data.teacherName}</td></tr>
+                            <tr><td class="acta-label-col">Cargo</td><td>${data.teacherRole}</td></tr>
+                            <tr><th colspan="2">DETALLES DEL INCIDENTE</th></tr>
+                            <tr><td class="acta-label-col">Fecha y Hora</td><td>${incidentDateTime || ''}</td></tr>
+                            <tr><td class="acta-label-col">Lugar</td><td>${data.incidentPlace}</td></tr>
+                            <tr><td class="acta-label-col">Tipo</td><td>${data.incidentType}</td></tr>
+                            <tr><td class="acta-label-col">Descripción</td><td style="min-height:80px;">${data.detailedDescription.replace(/\n/g, '<br>')}</td></tr>
+                            <tr><th colspan="2">GESTIÓN Y ACUERDOS</th></tr>
+                            <tr><td class="acta-label-col">Acciones Inmediatas</td><td style="min-height:60px;">${data.immediateActions.replace(/\n/g, '<br>')}</td></tr>
+                            <tr><td class="acta-label-col">Acuerdos</td><td style="min-height:60px;">${data.agreements.replace(/\n/g, '<br>')}</td></tr>
+                            <tr><td class="acta-label-col">Acciones para Padres</td><td style="min-height:60px;">${data.actionsForParents.replace(/\n/g, '<br>')}</td></tr>
+                            <tr><td class="acta-label-col">Observaciones</td><td style="min-height:60px;">${data.additionalObservations.replace(/\n/g, '<br>')}</td></tr>
+                             <tr><th colspan="2">FINALIZACIÓN</th></tr>
+                            <tr><td class="acta-label-col">Fecha y Hora de Cierre</td><td>${closureDateTime || ''}</td></tr>
+                        </table>
+
+                        <div class="signature-block">
+                            <div style="width: 30%; text-align: center;">
+                                <div class="signature-line-print"></div>
+                                <p style="font-weight: bold; font-size: 0.9rem; margin-top: 8px;">Docente encargado</p>
+                            </div>
+                            <div style="width: 30%; text-align: center;">
+                                <div class="signature-line-print"></div>
+                                <p style="font-weight: bold; font-size: 0.9rem; margin-top: 8px;">Coordinador(a)</p>
+                            </div>
+                            <div style="width: 30%; text-align: center;">
+                                <div class="signature-line-print"></div>
+                                <p style="font-weight: bold; font-size: 0.9rem; margin-top: 8px;">Psicoorientador</p>
+                            </div>
+                        </div>
+
+                        ${data.signatures.length > 0 ? `
+                        <div class="signatures-grid">
+                            <div>
+                                ${data.signatures.map(s => s.student ? `<div style="text-align:center; margin-top: 40px;"><div class="signature-line-print"></div><p style="margin-top: 8px;">${s.student}</p></div>` : '').join('')}
+                            </div>
+                            <div>
+                                 ${data.signatures.map(s => s.guardian ? `<div style="text-align:center; margin-top: 40px;"><div class="signature-line-print"></div><p style="margin-top: 8px;">${s.guardian}</p></div>` : '').join('')}
+                            </div>
+                        </div>` : ''}
+                    </div>
+                </body></html>`;
+
+            const newWindow = window.open('', '_blank');
+            newWindow.document.write(previewContent);
+            newWindow.document.close();
+        }
+    </script>
+</body>
+</html>
